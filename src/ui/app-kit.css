@@ -1,0 +1,99 @@
+/* tasteskill v2.5 app.css (MIT License, Copyright (c) 2026 Leonxlnx): https://github.com/Leonxlnx/taste-skill. Keep this line in every copy. */
+/* tasteskill / app.css, trimmed for the PELAGORA HUD.
+   Tokens replaced with the PELAGORA brand (a dark sea ground instead of the dealt light achromatic sheet);
+   the rules the HUD does not use (sidebar, tables, KPI tabs, phone sheet) are removed. */
+
+/* ---------- tokens ---------- */
+:root {
+  /* Island-builder chrome, modernised: warm near-black glass, cream type, a little gold. */
+  --ground: #0E0D0B;
+  --panel: rgba(24, 23, 21, 0.84);
+  --panel-solid: #1C1B18;
+  --surface: var(--panel);
+  --surface-solid: var(--panel-solid);
+  --raised: rgba(255, 244, 222, 0.07);
+  --active: rgba(255, 244, 222, 0.1);
+  --border: rgba(255, 244, 222, 0.1);
+  --line: rgba(255, 244, 222, 0.09);
+  --line-strong: rgba(255, 244, 222, 0.18);
+  --rule: rgba(255, 244, 222, 0.08);
+  --control: rgba(255, 244, 222, 0.16);
+  --text: #F1EADA;
+  --muted: #ABA290;
+  --faint: #7A7364;
+  --accent: #D8B46A;
+  --gold: #D8B46A;
+  --gold-hi: #F2D592;
+  --sea: #66CDDA;
+  --primary: #D8B46A;
+  --primary-ink: #1B160C;
+  --primary-hover: #E6C47E;
+  --selected: rgba(216, 180, 106, 0.16);
+  --well: rgba(0, 0, 0, 0.25);
+  --accent-tint: rgba(216, 180, 106, 0.14);
+  --accent-haze: rgba(216, 180, 106, 0.35);
+  --negative-line: rgba(229, 96, 79, 0.45);
+  --positive: #9AD47A; --negative: #EE6A57; --warning: #F0AA4C;
+  --pill-positive-bg: rgba(154, 212, 122, 0.14); --pill-positive-ink: #B4E49A;
+  --pill-negative-bg: rgba(238, 106, 87, 0.15); --pill-negative-ink: #FF9C8B;
+  --pill-warning-bg: rgba(240, 170, 76, 0.15); --pill-warning-ink: #FFC77E;
+  --pill-neutral-bg: rgba(255, 244, 222, 0.08); --pill-neutral-ink: #E3DAC6;
+  --chart-1: #D8B46A; --chart-2: #ABA290; --chart-3: #66CDDA; --chart-muted: #4A453B;
+  --chart-mark: var(--text);
+  --chart-span: 0.12;
+  --grid: rgba(255, 244, 222, 0.08);
+  --axis-ink: var(--muted);
+  --ink: var(--text);
+
+  --font: "Source Sans 3 Variable", "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Crimson Pro Variable", Georgia, "Times New Roman", serif;
+  --font-mono: var(--font);
+  --fs-title: 22px; --fs-section: 18px; --fs-kpi: 28px; --fs-body: 15px; --fs-small: 13px;
+
+  --pad: 24px;
+  --gap: 10px;
+  --card-pad: 16px;
+  --radius-card: 6px;
+  --radius-control: 6px;
+  --control-height: 34px;
+  --row-height: 34px;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-press: 120ms; --t-hover: 120ms; --t-ui: 180ms; --t-bar: 250ms;
+}
+
+/* ---------- reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--text); font: var(--fs-body)/21px var(--font); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, p, figure, ul, ol, dl, dd { margin: 0; }
+ul[class], ol[class] { padding: 0; list-style: none; }
+img, svg, video, canvas { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.num, table, .kpi-value { font-variant-numeric: tabular-nums; }
+
+/* ---------- KPIs ---------- */
+.kpis { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--raised); border: 1px solid var(--border); border-radius: var(--radius-card); }
+.kpi { padding: 12px; }
+.kpi + .kpi { border-left: 1px solid var(--border); }
+.kpi-label { color: var(--muted); font-size: var(--fs-small); }
+.kpi-value { margin-top: 4px; font-size: 20px; line-height: 1.15; font-weight: 500; letter-spacing: -0.01em; }
+
+/* ---------- pills, buttons, fields ---------- */
+.pill { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 999px; font-size: var(--fs-small); font-weight: 500; background: var(--pill-neutral-bg); color: var(--pill-neutral-ink); white-space: nowrap; }
+.pill.pos { background: var(--pill-positive-bg); color: var(--pill-positive-ink); }
+.pill.neg { background: var(--pill-negative-bg); color: var(--pill-negative-ink); }
+.pill.warn { background: var(--pill-warning-bg); color: var(--pill-warning-ink); }
+.field { display: grid; gap: 8px; }
+.field .hint { color: var(--muted); font-size: var(--fs-small); }
+
+/* as wide as its options */
+.segmented { display: inline-flex; width: max-content; max-width: 100%; padding: 2px; border-radius: 8px; background: var(--raised); }
+
+/* empty and loading states keep the frame; a loading value is a flat bar at its real size, with no shimmer */
+.empty { display: grid; place-items: center; min-height: 64px; padding: 12px; border: 1px dashed var(--control); border-radius: var(--radius-control); color: var(--muted); font-size: var(--fs-small); text-align: center; }
+.skeleton { display: block; background: var(--raised); border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; } }

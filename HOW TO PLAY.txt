@@ -1,0 +1,12 @@
+PELAGORA
+========
+
+To play: double-click "Play PELAGORA.bat". It opens the game in your browser at
+http://localhost:5173. Keep the black window open while you play; close it when done.
+
+To see every building model: http://localhost:5173/gallery.html (while the game runs).
+
+Your city is saved automatically in your browser (for http://localhost:5173), not in
+this folder. Use the same browser to keep playing the same city.
+
+Needs Node.js (https://nodejs.org) installed on the computer.

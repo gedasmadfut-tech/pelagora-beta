@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PELAGORA</title>
+    <meta name="description" content="PELAGORA is a city-builder on the open sea. Raise platform cities across Sector 7, keep the ocean alive, and win the Sector Charter before three rival powers do. Free in your browser." />
+    <meta name="theme-color" content="#0E0D0B" />
+    <meta property="og:title" content="PELAGORA: a city-builder on the open sea" />
+    <meta property="og:description" content="Raise platform cities, run production chains and freighter routes, and keep the ocean alive. Free in your browser." />
+    <meta property="og:image" content="./landing/vista.jpg" />
+    <link rel="icon" href="./brand/pelagora-wave-mark.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="./landing/vista.jpg" fetchpriority="high" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="hud"></div>
+
+    <!-- Landing: one screen, then straight into the game. Removed once the game starts. -->
+    <main id="front" class="front" hidden>
+      <img class="f-hero-img" src="./landing/vista.jpg" alt="" aria-hidden="true" fetchpriority="high" />
+      <div class="f-hero-shade" aria-hidden="true"></div>
+      <div class="f-hero-copy">
+        <img class="f-mark" src="./brand/pelagora-wave-mark.svg" alt="" width="44" height="44" />
+        <h1 class="f-title">PELAGORA</h1>
+        <p class="f-lede">Build cities on the open sea.</p>
+        <div class="f-cta">
+          <button class="f-btn" data-play type="button">
+            <span data-play-label>Play</span>
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="f-btn f-btn-ghost" data-new type="button" hidden>New city</button>
+        </div>
+        <p class="f-save" data-save hidden></p>
+      </div>
+      <p class="f-meta">Free in your browser · Saves automatically</p>
+    </main>
+
+    <!-- Loading screen: shown while the world is built. -->
+    <div id="loader" class="loader" hidden role="status" aria-live="polite">
+      <img class="ld-bg" src="./landing/vista.jpg" alt="" aria-hidden="true" />
+      <div class="ld-center">
+        <svg class="ld-mark" viewBox="0 0 32 32" width="64" height="64" aria-hidden="true">
+          <path class="ld-wave" d="M3 22c3.2 0 4.6-2 6.4-5.4C11.6 12.4 14.4 7 20.6 7c4.4 0 7.4 2.8 8.4 6.4-1.6-1.4-3.4-2-5.2-2-3.6 0-5.4 2.8-4.2 5.6.8 1.8 2.8 2.6 4.8 2.2-1.6 2.4-4.4 3.8-7.6 3.8H3z" />
+          <path class="ld-line" d="M3 26.5h26" />
+        </svg>
+        <div class="ld-title">PELAGORA</div>
+        <div class="ld-sector">Sector 7 · The Shallows</div>
+        <div class="ld-bar" aria-hidden="true"><i></i></div>
+        <div class="ld-step"><span data-step>Charting the sector</span><span class="ld-pct" data-pct>0%</span></div>
+      </div>
+      <p class="ld-tip"><span class="ld-tip-k">Tip</span><span data-tip></span></p>
+    </div>
+
+    <script type="module" src="/src/front/front.ts"></script>
+  </body>
+</html>

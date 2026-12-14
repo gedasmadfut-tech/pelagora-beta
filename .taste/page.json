@@ -1,0 +1,680 @@
+{
+  "version": 1,
+  "page": {
+    "title": "PELAGORA",
+    "route": "/",
+    "description": "In-game HUD for the PELAGORA ocean city-builder: a tidal-navy ledger over the 3D sea that shows credits, residents, Ocean Health, goals, island storage and the build bar, with views for trade routes, city stats, settings and controls."
+  },
+  "architecture": {
+    "contract": "This screen answers: what does my settlement need next, and can I afford to build it? Face: the tidal-navy ledger, with every figure in Geist Mono and cyan kept for Ocean Health. Signature element: the Tideline along the bottom of the resource strip.",
+    "mode": "operate_monitor",
+    "novelty": "medium",
+    "grid": "Edge-anchored overlay at 1440x900 with a 16px inset and one 12px gutter. Top row: brand 236 + 12 + ledger 760 + 12 + season and speed cluster 388 = 1408, plus 2 x 16 = 1440. Bottom row: island 236 + 12 + build bar 1160 = 1408. Left column: rail 52 + 12 + goals or drawer 300-360. Inspector 320 at the right, top 84. The centre (x 440-1100, y 84-700) stays clear for the world.",
+    "signatureRule": "The chrome is achromatic navy, ink and grey. The one cyan hue sits on the main data element, Ocean Health and its Tideline, plus selection and focus. Every other hue is a small pill or short number where a figure changed, or a building's or good's own identity colour at icon size.",
+    "rhythm": "Moderate density: 32-36px rows, 16px panel padding, 14px body, 12px labels, 16px panel titles, a 36px control face inside a 44px hit box, and one 12px gap between panels in both directions."
+  },
+  "navigation": [
+    {
+      "label": "City",
+      "target": "#/city"
+    },
+    {
+      "label": "Trade routes",
+      "target": "#/routes"
+    },
+    {
+      "label": "City stats",
+      "target": "#/stats"
+    },
+    {
+      "label": "Settings",
+      "target": "#/settings"
+    },
+    {
+      "label": "Controls",
+      "target": "#/help"
+    }
+  ],
+  "navigationDesign": {
+    "layoutCase": "app-shell",
+    "layout": "Icon rail 52px wide at the left edge, top 84, with five 44x44 items holding 18px 1.5px outline icons in muted grey. The active item is a raised navy pill with a cyan icon and a 2px cyan edge marker. Each item has a tooltip label and an accessible name with its hotkey. The product is named by the brand badge above: wave mark, h1 PELAGORA and the map name.",
+    "behavior": [
+      "City is the default view; no drawer is open and Goals shows",
+      "Clicking a rail item sets its hash route and opens its drawer in the column beside the rail, replacing Goals",
+      "Clicking the active item again, Esc, or the drawer's close button returns to #/city and moves focus back to the rail item",
+      "T toggles #/routes and H toggles #/help; neither fires while a select or input has focus",
+      "An unknown hash falls back to #/city"
+    ],
+    "transformation": {
+      "compact": "Not a target; the game needs a desktop. Below 900px the rail stays and panels shrink to their minimum widths.",
+      "medium": "1100-1280px: the rail stays, the brand column narrows to 200px, residents and season text in the strip collapse, and the inspector narrows to 280px.",
+      "expanded": "Full rail, drawers 360px wide, everything shown."
+    }
+  },
+  "sections": [
+    {
+      "id": "shell",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "open-plane"
+      ],
+      "purpose": "Name the product and give access to every view.",
+      "userQuestion": "Where am I, and where are the other views?",
+      "stage": "orient",
+      "dependencies": [],
+      "evidence": [
+        "public/brand/pelagora-wave-mark.svg"
+      ],
+      "copy": {
+        "heading": "PELAGORA",
+        "body": [
+          "Wave mark, spaced wordmark and the map name, for example Coral Shelf.",
+          "Rail: City, Trade routes, City stats, Settings, Controls."
+        ],
+        "callsToAction": [
+          {
+            "label": "Trade routes",
+            "target": "#/routes"
+          },
+          {
+            "label": "City stats",
+            "target": "#/stats"
+          },
+          {
+            "label": "Settings",
+            "target": "#/settings"
+          },
+          {
+            "label": "Controls",
+            "target": "#/help"
+          }
+        ]
+      },
+      "layout": "The brand badge is 236x52 at top-left; the rail is 52px wide at left, top 84. One h1 holds the wordmark at 16/500 with 0.28em tracking as the logotype (the one tracked string), and the map name is 12px muted below it.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "hover",
+        "behavior": "The rail item's fill and colour change, and the tooltip fades in.",
+        "durationMs": 120,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "States switch instantly."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [
+        "pelagora-wave-mark"
+      ],
+      "transformation": {
+        "compact": "The badge drops the map name.",
+        "medium": "The badge narrows to 200px.",
+        "expanded": "Full badge."
+      }
+    },
+    {
+      "id": "resource-ledger",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "kpi-tabs-chart"
+      ],
+      "purpose": "Answer whether the city can afford to build and whether the sea is healthy.",
+      "userQuestion": "How much do I have, how many people live here, and how is the ocean doing?",
+      "stage": "orient",
+      "dependencies": [
+        "shell"
+      ],
+      "evidence": [
+        "Hud.setEconomy",
+        "Hud.setOcean"
+      ],
+      "copy": {
+        "heading": "Resources",
+        "body": [
+          "Sample data: Credits 12,480 at 700 in Geist Mono with a +86/min pill; Residents Settlers 142 and Operators 38 with tier dots; Ocean Health · The Shallows 72, rising to 78.",
+          "The Tideline fills to 72% in cyan, with a tick at 69 from a minute ago.",
+          "Ocean details popover: what moves it, for example Kelp Farm ×3 +6 and Scrap Yard ×1 −4."
+        ],
+        "callsToAction": [
+          {
+            "label": "Ocean Health details",
+            "target": "#ocean-pop"
+          }
+        ]
+      },
+      "layout": "One container 760x52 split by 1px rules into three cells: Credits, Residents and Ocean Health (a button). The 4px Tideline runs full width along the bottom edge. Credits is the largest figure (16/700); the others are 16/500. The popover is 300px wide, anchored under the Ocean cell, with three figures (Now, Heading to, 1 min ago) and up to 5 impact rows. States: skeleton bars at the real size before the first update; zero credits shown as 0 in muted; negative credits in red; a 0/min net pill neutral; the tick hidden with no history; an empty impacts list with one sentence.",
+      "motion": {
+        "purpose": "state_change",
+        "trigger": "state_change",
+        "behavior": "The Tideline fill moves to its new width; the popover chevron rotates when opened.",
+        "durationMs": 250,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "The fill and chevron jump to their final state."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Residents hidden.",
+        "medium": "The cells keep a 12px padding and residents collapse at 1100px.",
+        "expanded": "All three cells."
+      }
+    },
+    {
+      "id": "season-speed",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "purpose": "Warn about storms and control game speed.",
+      "userQuestion": "Is a storm coming, and how fast is time running?",
+      "stage": "evaluate",
+      "dependencies": [
+        "resource-ledger"
+      ],
+      "evidence": [
+        "Hud.setForecast",
+        "Hud.setSpeed"
+      ],
+      "copy": {
+        "heading": "Season and speed",
+        "body": [
+          "Sample data: Trade Winds 3:20 left; Storm heading to Ember Reach 1:42 as a warning; storm damage shown as a negative pill with a bolt and the count 2."
+        ],
+        "callsToAction": [
+          {
+            "label": "Pause",
+            "target": "speed:0"
+          },
+          {
+            "label": "1×",
+            "target": "speed:1"
+          },
+          {
+            "label": "2×",
+            "target": "speed:2"
+          },
+          {
+            "label": "4×",
+            "target": "speed:4"
+          }
+        ]
+      },
+      "layout": "388x52 at top right: an SVG weather icon, the season and a mono timer on the left, and a 4-step segmented control on the right (44px boxes, 32px faces, aria-pressed). The active speed has a cyan face and the allowed glow. States: a skeleton before the first forecast; warning tone at more than 2 minutes, negative tone under 2 minutes or while active; no pulsing.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "press",
+        "behavior": "The speed face fill moves to the pressed step.",
+        "durationMs": 120,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "Instant."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Season text hidden; icon and timer only.",
+        "medium": "300px wide with the season text hidden.",
+        "expanded": "Full."
+      }
+    },
+    {
+      "id": "goals",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "purpose": "Tell the player the next thing to do.",
+      "userQuestion": "What should I do next?",
+      "stage": "act",
+      "dependencies": [
+        "shell"
+      ],
+      "evidence": [
+        "Hud.setGoals"
+      ],
+      "copy": {
+        "heading": "Goals",
+        "body": [
+          "Sample data: 4/12 done. Current goal: Build 2 Fish Pens and a Fillet Plant, 2/3, with a 4px gauge. Next: Upgrade a house to Operators."
+        ],
+        "callsToAction": [
+          {
+            "label": "Collapse goals",
+            "target": "toggle:goals"
+          }
+        ]
+      },
+      "layout": "300px wide beside the rail at top 84. A 44px header button reads Goals with the mono count and a chevron. The list shows one done row, the current goal and two next ones: done rows in muted with a check, the current one in ink with a cyan dot, next ones as hollow muted rings. The collapsed state is saved. Hidden while a drawer is open. States: a skeleton row before the first update; an all-done sentence.",
+      "motion": {
+        "purpose": "state_change",
+        "trigger": "press",
+        "behavior": "The chevron rotates and the list shows or hides.",
+        "durationMs": 180,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "Instant."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Collapsed by default.",
+        "medium": "Same.",
+        "expanded": "Open."
+      }
+    },
+    {
+      "id": "island",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "purpose": "Show what the current island holds and needs.",
+      "userQuestion": "What is in storage here, and do I have the workers?",
+      "stage": "evaluate",
+      "dependencies": [
+        "resource-ledger"
+      ],
+      "evidence": [
+        "Hud.setIsland",
+        "Hud.setRegion"
+      ],
+      "copy": {
+        "heading": "Island",
+        "body": [
+          "Sample data: Coral Shelf, storage 60 per good, 1 hub, grows Kelp. Kelp 42, +12/min, 100% supplied; Fresh Water 18, −4.0/min, 82% supplied. Workers Settlers 120 / 96, Operators 30 / 34.",
+          "Region switch: The Shallows and Ember Reach."
+        ],
+        "callsToAction": [
+          {
+            "label": "The Shallows",
+            "target": "region:shallows"
+          },
+          {
+            "label": "Ember Reach",
+            "target": "region:ember"
+          },
+          {
+            "label": "Upgrade 3 houses",
+            "target": "action:upgrade-all"
+          }
+        ]
+      },
+      "layout": "236px wide at bottom left, at least as tall as the build bar and growing up to the rail. The region segmented control (44px) is on top; below it the name at 16/500, sublines at 12px, then storage rows with a dot, name, mono amount and the 4px gauge in the good's colour, then workers rows (available / needed, red when short) and the primary Upgrade button. The body scrolls inside the panel. States: skeleton; 'No Logistics Hub here' in warning ink; an empty storage sentence; Ember Reach locked with an info toast until Specialists.",
+      "motion": {
+        "purpose": "state_change",
+        "trigger": "state_change",
+        "behavior": "Gauges ease to new fill levels.",
+        "durationMs": 250,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "Instant."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "200px wide.",
+        "medium": "200px wide.",
+        "expanded": "236px wide."
+      }
+    },
+    {
+      "id": "build-bar",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "purpose": "The most frequent job: pick a building to place.",
+      "userQuestion": "What can I build now, and what does it cost?",
+      "stage": "act",
+      "dependencies": [
+        "resource-ledger"
+      ],
+      "evidence": [
+        "Hud.setTab",
+        "Hud.setUnlocks",
+        "Hud.setMode"
+      ],
+      "copy": {
+        "heading": "Build",
+        "body": [
+          "Sample data: Walkway costs 10 per tile; Demolish refunds 50%. Settlers tab: Logistics Hub 1,200, Reef House 150, Kelp Farm 300 plus 2 Scrap.",
+          "Tooltip: Kelp Farm 2×2, Nothing to Kelp, 1 every 20s, 2 Settlers. Requires touching open water."
+        ],
+        "callsToAction": [
+          {
+            "label": "Walkway",
+            "target": "mode:walkway"
+          },
+          {
+            "label": "Demolish",
+            "target": "mode:demolish"
+          },
+          {
+            "label": "Settlers",
+            "target": "tab:settlers"
+          },
+          {
+            "label": "Operators",
+            "target": "tab:operators"
+          }
+        ]
+      },
+      "layout": "1160x168 at bottom right of the island panel. Two tool cards, then a 1px divider, then the era tabs (44px tall, 2px cyan underline on the active tab, an SVG lock and 55% opacity when locked) above a horizontally scrolling row of 96x104 cards. Each card has the hotkey in mono top right, a CSS glyph tinted by the building accent, the name at 12/500, and the mono cost with a diamond and material swatches. The selected card has a cyan border and the allowed glow. States: an empty-era sentence; locked tab gives an info toast; hover lifts 2px; focus shows the tooltip.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "hover",
+        "behavior": "Cards lift and fill on hover; the tab underline moves on selection.",
+        "durationMs": 180,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "No lift; instant state."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Cards scroll sideways.",
+        "medium": "The tab hint is hidden; cards scroll.",
+        "expanded": "Full."
+      }
+    },
+    {
+      "id": "inspector",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "purpose": "Explain the selected building and act on it.",
+      "userQuestion": "Is this building working, and what does it need?",
+      "stage": "explain",
+      "dependencies": [
+        "resource-ledger"
+      ],
+      "evidence": [
+        "Hud.setInspect"
+      ],
+      "copy": {
+        "heading": "Selected building",
+        "body": [
+          "Sample data: Fillet Plant, Production. Status pill: Missing Fish. Production cycle gauge at 40%. Rows: Output 3/min, Workers 4 / 4. Needs: Fish 60%, Power Met."
+        ],
+        "callsToAction": [
+          {
+            "label": "Upgrade to Operators",
+            "target": "action:upgrade"
+          },
+          {
+            "label": "Pause production",
+            "target": "action:pause"
+          },
+          {
+            "label": "Close",
+            "target": "action:close"
+          }
+        ]
+      },
+      "layout": "320px wide at the right, top 84, scrolling inside a cap above the build bar. A title (16/500) with the subtitle and a 44px close button; a status pill (positive or negative); the cycle gauge; key and value rows at 32px with mono values; needs with 4px gauges (positive, warning or red); the primary Upgrade button with its reason; the secondary Pause or Resume. Hidden with no selection; a disabled Upgrade shows its reason.",
+      "motion": {
+        "purpose": "state_change",
+        "trigger": "state_change",
+        "behavior": "Opens in place; gauges ease.",
+        "durationMs": 180,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "Instant."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "280px wide.",
+        "medium": "280px wide.",
+        "expanded": "320px wide."
+      }
+    },
+    {
+      "id": "feedback",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "purpose": "Report events without blocking play.",
+      "userQuestion": "What just happened?",
+      "stage": "continue",
+      "dependencies": [
+        "resource-ledger"
+      ],
+      "evidence": [
+        "Hud.toast",
+        "Hud.hint",
+        "Hud.setFps"
+      ],
+      "copy": {
+        "heading": "Notices",
+        "body": [
+          "Sample data: the toast 'Operators buildings unlocked' in the good tone; the notice '+12 new residents'; the cursor hint 'Needs open water'; the readout '60 fps · 182 draws'."
+        ],
+        "callsToAction": []
+      },
+      "layout": "Toast centred at top 92 on solid surface with a 3px left edge in its tone (bad, good or info), role status. The new-residents pill sits under the ledger. The cursor hint follows the pointer. The FPS readout is 11px mono muted above the build bar at the right.",
+      "motion": {
+        "purpose": "status",
+        "trigger": "state_change",
+        "behavior": "Fades in with a 6px drop, then fades out after its timeout.",
+        "durationMs": 180,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "Appears and disappears without movement."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "The toast narrows to the screen width minus 64px.",
+        "medium": "Same.",
+        "expanded": "Up to 560px wide."
+      }
+    },
+    {
+      "id": "routes-view",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "purpose": "Manage freighters and their routes.",
+      "userQuestion": "Are my freighters moving goods where they are needed?",
+      "stage": "act",
+      "dependencies": [
+        "shell"
+      ],
+      "evidence": [
+        "Hud.setRoutes",
+        "RouteAction"
+      ],
+      "copy": {
+        "heading": "Trade routes",
+        "body": [
+          "Sample data: Fleet: Tern, on Kelp run, Loading at Coral Shelf · 12 Kelp. Route Kelp run: stop 1 Coral Shelf (load Kelp), stop 2 Brine Point (unload Kelp), No Pier warning on a stop without one.",
+          "Buy freighter 2,000 cr."
+        ],
+        "callsToAction": [
+          {
+            "label": "Buy freighter",
+            "target": "route:buyShip"
+          },
+          {
+            "label": "New route",
+            "target": "route:addRoute"
+          },
+          {
+            "label": "Sell",
+            "target": "route:sellShip"
+          },
+          {
+            "label": "Delete",
+            "target": "route:removeRoute"
+          }
+        ]
+      },
+      "layout": "360px drawer beside the rail, scrolling inside a cap above the build bar; its h2 takes focus when opened. Fleet rows each carry a ship icon, name, route select (44px) and Sell, with a live status line. Routes are cards with stops, a left rule (red if no Pier), Unload and Load rows of good chips (44px boxes) with add selects, and an Add stop select. States: 'Loading routes…' until the first update; 'No freighters yet. Buy one, then give it a route.'; 'No routes yet. A route needs two islands with a Pier.'; 'Build a Pier to add stops.'",
+      "motion": {
+        "purpose": "state_change",
+        "trigger": "press",
+        "behavior": "The drawer opens with opacity and a 4px slide.",
+        "durationMs": 180,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "Instant."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Full height.",
+        "medium": "360px.",
+        "expanded": "360px."
+      }
+    },
+    {
+      "id": "stats-view",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "kpi-tabs-chart"
+      ],
+      "purpose": "Show whether the city is growing over the session.",
+      "userQuestion": "Are my treasury and population growing?",
+      "stage": "evaluate",
+      "dependencies": [
+        "shell"
+      ],
+      "evidence": [
+        "src/ui/history.ts"
+      ],
+      "copy": {
+        "heading": "City stats",
+        "body": [
+          "Sample data: Credits 12,480, net +86 per minute, Residents 180. Credits line in cyan over the last 10 minutes; residents line in ink. One point every 10 seconds of unpaused play."
+        ],
+        "callsToAction": []
+      },
+      "layout": "360px drawer. A KPI strip split by dividers (three cells, 20px mono values), then two line charts 150px tall with y ticks, end labels and 3-4 x labels relative to now. States: under 3 samples, a dashed recording state naming the seconds left; a chart error shows one sentence in negative ink; negative net in red.",
+      "motion": {
+        "purpose": "state_change",
+        "trigger": "state_change",
+        "behavior": "Charts redraw in place when a sample lands, with no entrance animation.",
+        "durationMs": 180,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "Same."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Full width.",
+        "medium": "360px.",
+        "expanded": "360px."
+      }
+    },
+    {
+      "id": "settings-view",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "settings-two-column"
+      ],
+      "purpose": "Adjust how the world looks and runs.",
+      "userQuestion": "How should the world look and run?",
+      "stage": "de_risk",
+      "dependencies": [
+        "shell"
+      ],
+      "evidence": [
+        "HudActions.setTime",
+        "HudActions.setQuality",
+        "HudActions.resetLayout"
+      ],
+      "copy": {
+        "heading": "Settings",
+        "body": [
+          "Time of day: Dawn, Day, Dusk, Night. Graphics quality: High, Balanced, Low; Low turns off bloom and lowers the resolution. Layout: clear everything you have built; this cannot be undone."
+        ],
+        "callsToAction": [
+          {
+            "label": "Day",
+            "target": "time:day"
+          },
+          {
+            "label": "Balanced",
+            "target": "quality:balanced"
+          },
+          {
+            "label": "Clear layout and start over",
+            "target": "action:reset"
+          }
+        ]
+      },
+      "layout": "360px drawer with stacked fields (label 13/500, control, 12px hint). Full-width segmented controls with aria-pressed. The destructive reset comes last as an outlined red button behind confirm(). Every control saves itself.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "press",
+        "behavior": "The segment face fills.",
+        "durationMs": 120,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "Instant."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Stacked.",
+        "medium": "Stacked.",
+        "expanded": "Stacked."
+      }
+    },
+    {
+      "id": "help-view",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "purpose": "List the controls.",
+      "userQuestion": "How do I control the game?",
+      "stage": "explain",
+      "dependencies": [
+        "shell"
+      ],
+      "evidence": [
+        "main.ts key handlers"
+      ],
+      "copy": {
+        "heading": "Controls",
+        "body": [
+          "W A S D pan; Q / E rotate; Wheel zoom; Right-drag pan; 1 – 0 pick a building; Tab next era; R rotate building; Click inspect; Space pause; T trade routes; H this list; Esc cancel or close."
+        ],
+        "callsToAction": []
+      },
+      "layout": "360px drawer with a description list on a 32px pitch: a mono key cap in a 112px column and the action in muted text.",
+      "motion": {
+        "purpose": "none",
+        "trigger": "none",
+        "behavior": "Static.",
+        "durationMs": 0,
+        "easing": "linear",
+        "reducedMotion": "Static."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Same.",
+        "medium": "Same.",
+        "expanded": "Same."
+      }
+    }
+  ],
+  "responsive": [
+    "At 1440x900 every block shows its header and first rows: brand, ledger, season cluster, rail, goals, island, build bar, and the inspector when a building is selected",
+    "At 1280x720 the panels keep their positions; the island and drawers scroll inside their caps and nothing overlaps the build bar",
+    "At 1100px and below, the brand column narrows to 200px, the residents cell and season text hide, and the inspector narrows to 280px"
+  ],
+  "interactions": [
+    "Hash routes #/city, #/routes, #/stats, #/settings and #/help open their drawer; Esc, the close button or clicking the active rail item returns to #/city and focus returns to the rail item",
+    "The Ocean Health cell toggles its popover with aria-expanded; Esc closes it first",
+    "The Goals header toggles the list with aria-expanded; the state is saved in localStorage",
+    "Speed, time of day, quality and region controls use aria-pressed; era tabs use role tab and aria-selected; locked tabs give an info toast",
+    "Build cards use aria-pressed for the active mode; hover or focus shows the tooltip and blur hides it",
+    "Every control has a 44x44 hit box, hover fill, a 2px cyan focus ring and 45% opacity when disabled",
+    "prefers-reduced-motion makes every transition immediate"
+  ],
+  "acceptanceCriteria": [
+    "Sample dataset shape: no invented records. Live values come from the simulation through setEconomy, setOcean, setForecast, setIsland, setGoals, setInspect and setRoutes. History keeps at most 60 samples at 10-second spacing with console.assert checks in src/ui/history.ts. The goals count equals the number of done items over the total. Storage gauge width equals amount over capacity. The Tideline width equals Ocean Health.",
+    "Every view has exactly one h1 (PELAGORA)",
+    "Geist and Geist Mono load and are verified with document.fonts; tabular figures on every figure",
+    "No emoji, no gradients; glow only on the selected card and the active speed step",
+    "Empty, zero, loading and error states render for the ledger, goals, island, build bar, routes and stats as planned",
+    "Hud public API unchanged; npm run typecheck and npm run build pass",
+    "The view label 'Sample data' does not appear in the visible game; values are live game state"
+  ]
+}

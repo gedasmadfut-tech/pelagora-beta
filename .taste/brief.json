@@ -1,0 +1,55 @@
+{
+  "originalRequest": "Just try again to make the new UI.",
+  "subject": "PELAGORA, a Three.js ocean city-builder game set on floating platforms and reefs. It has an economy with credits and population tiers, island storage, Ocean Health per region, seasons and storms, trade routes with freighters, and goals.",
+  "pageType": "dashboard",
+  "scope": "Redesign the in-game HUD overlay only (src/ui/hud.ts and src/style.css, plain DOM over the WebGL canvas in a Vite TypeScript project). Keep the public Hud API that src/main.ts calls. No changes to the game simulation or rendering.",
+  "primaryGoal": "Make every piece of game state easy to read at a glance and in keeping with the deep-sea theme, so players always know their money, people, ocean condition, what to build and what to do next.",
+  "audience": "Players of PELAGORA, a city-builder in the Anno style, on desktop with mouse and keyboard at 1280 to 1920px wide.",
+  "offer": "A polished, readable sea-themed HUD that feels made for the game rather than a generic overlay.",
+  "primaryAction": "Pick and place buildings from the build bar, while watching resources, goals and Ocean Health.",
+  "creativeControl": "High. The user asked for a different, more polished and on-theme take, so a fresh visual direction is welcome within the sea palette and the reference layout.",
+  "requiredContent": [
+    "Brand badge: PELAGORA wordmark with the wave mark and the map name",
+    "Resource strip: Credits with net income per minute, population per tier with coloured dots, and Ocean Health for the current region with its trend and target, plus a details view showing what affects it",
+    "Season and speed cluster: the current season or storm warning with a countdown, storm damage count, and pause/1×/2×/4× speed controls",
+    "Goals panel: a collapsible checklist showing done, current and next goals, with progress counts",
+    "Inspector: details of the selected building, with status, production cycle, stats rows, needs with fill levels, and upgrade and pause actions",
+    "Island panel: island name, Logistics Hub storage capacity, fertility, storage goods with fill bars and supply, workforce available against needed, upgrade-all, and a region switch between The Shallows and Ember Reach",
+    "Build bar: Walkway and Demolish tools, era tabs (Settlers to Ventkeepers) with locked states, and building cards with icon, name, hotkey, credit cost and materials, plus a hover or focus tooltip explaining the production chain and requirements",
+    "Trade routes view: fleet list with route assignment and sell, buy freighter, and routes with stops, load and unload goods, add stop and delete",
+    "Settings view: time of day, graphics quality, and reset layout with confirmation",
+    "Controls help view: keyboard and mouse shortcuts",
+    "City stats view: credits and residents over the session as line charts, with a recording state while data builds up",
+    "Feedback: toasts (bad, good and info), a new-residents notice, the cursor placement hint and the FPS readout"
+  ],
+  "constraints": [
+    "Plain vanilla TypeScript DOM and CSS in the existing Vite project; no framework",
+    "Keep Hud method signatures and HudActions used by main.ts intact",
+    "Overlay must leave the centre of the screen clear for the game world; panels sit at the edges",
+    "No emoji in the UI; use SVG or CSS icons",
+    "Readable over a bright or dark 3D scene: solid, semi-opaque panels",
+    "Useful transitions for tabs, drawers, panels and bars, respecting prefers-reduced-motion",
+    "Keyboard shortcuts stay as they are: Space pause, T routes, H help, Tab next era, 1–0 buildings, Esc cancel",
+    "Anno screenshots are layout references only; the art and look must be original"
+  ],
+  "brandInputs": [
+    "Palette from the user's PELAGORA mockup and the existing style.css: deep navy panels (#06141C to #0B1F2A), sea cyan accent #5FF6FF, text #E8F6F8, muted #8FB3BD, positive #7DFFC8, warning #FFB04A, negative #FF7A7A",
+    "Population tier colours from the existing CSS: Settlers #E6ECEF, Operators #5FD3D8, Specialists #B48CFF, Visionaries #62FFB0, Reefborn #FFB27A, Ventkeepers #FF6B3A",
+    "Logo: the PELAGORA wave mark at public/brand/pelagora-wave-mark.svg and the spaced uppercase wordmark",
+    "Typography: Geist and Geist Mono are already in public/fonts (OFL)",
+    "Existing CSS building glyph set in src/style.css, tinted by each building's accent colour",
+    "Layout cues from the user's mockup: top resource strip, Goals at the left, Inspector at the right, tabbed card build bar at the bottom, small FPS readout, and a '+N new workers' pill"
+  ],
+  "assumptions": [
+    "'Try again' means the user wants a noticeably different, more polished HUD than the current attempt, not small tweaks; the same game data and API are kept",
+    "Treated as a product interface (dashboard type), so no marketing sections and no scroll animations",
+    "The user's PELAGORA mockup is the main reference for palette and layout; the Anno HUDs inform information density and placement only",
+    "Stats charts use real session data recorded in the HUD; no invented figures",
+    "The 3D world status sprites (src/render/statusIcons.ts) are out of scope"
+  ],
+  "unresolved": [
+    "Exact ornament level (for example frame details inspired by Anno) is left to the Brand phase",
+    "Not visually checked in a browser yet; Review should take screenshots at 1440x900 and 1280x720"
+  ],
+  "explicitAnswers": []
+}

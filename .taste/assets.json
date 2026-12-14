@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "pelagora-wave-mark",
+      "kind": "icon",
+      "status": "existing",
+      "purpose": "PELAGORA product mark in the brand badge, next to the h1 wordmark.",
+      "requirements": [
+        "Use as the project file as-is, 28x28 in the brand badge",
+        "Sea cyan #5FF6FF on navy; do not recolour or redraw",
+        "Decorative img with empty alt, because the h1 carries the name"
+      ],
+      "role": "logo",
+      "sectionIds": [
+        "shell"
+      ],
+      "aspectRatio": "1:1",
+      "composition": "A single cyan wave form over a short horizon line, centred in a 32x32 viewBox, shown at 28px to the left of the wordmark with 10px gap.",
+      "source": {
+        "kind": "project",
+        "reference": "public/brand/pelagora-wave-mark.svg"
+      },
+      "destination": "public/brand/pelagora-wave-mark.svg"
+    },
+    {
+      "id": "font-geist",
+      "kind": "font",
+      "status": "ready",
+      "purpose": "Interface face for every label, heading and body string in the HUD.",
+      "requirements": [
+        "Variable TTF with a wght axis; use weights 400, 500 and 700",
+        "Loaded via @font-face as family \"Geist\" with font-weight 100 900 and font-display swap",
+        "Verified at load with document.fonts.load and console.assert",
+        "License: SIL OFL 1.1 at public/fonts/OFL-Geist.txt, Copyright 2024 The Geist Project Authors",
+        "Previously checked: magic bytes 00010000 (TrueType), 169056 bytes"
+      ],
+      "role": "font",
+      "sectionIds": [
+        "shell",
+        "resource-ledger",
+        "season-speed",
+        "goals",
+        "island",
+        "build-bar",
+        "inspector",
+        "feedback",
+        "routes-view",
+        "stats-view",
+        "settings-view",
+        "help-view"
+      ],
+      "aspectRatio": "1:1",
+      "composition": "Not a visual; typeface file.",
+      "source": {
+        "kind": "external",
+        "reference": "https://github.com/google/fonts/tree/main/ofl/geist",
+        "license": "SIL Open Font License 1.1",
+        "contentType": "application/octet-stream"
+      },
+      "destination": "public/fonts/Geist-wght.ttf"
+    },
+    {
+      "id": "font-geist-mono",
+      "kind": "font",
+      "status": "ready",
+      "purpose": "Figure face for credits, counts, timers, hotkeys and the FPS readout, with tabular digits.",
+      "requirements": [
+        "Variable TTF with a wght axis; use weights 400 and 500",
+        "Loaded via @font-face as family \"Geist Mono\" with font-weight 100 900 and font-display swap",
+        "Verified at load with document.fonts.load and console.assert",
+        "License: SIL OFL 1.1 at public/fonts/OFL-GeistMono.txt, Copyright 2024 The Geist Project Authors",
+        "Previously checked: magic bytes 00010000 (TrueType), 171948 bytes"
+      ],
+      "role": "font",
+      "sectionIds": [
+        "resource-ledger",
+        "season-speed",
+        "goals",
+        "island",
+        "build-bar",
+        "inspector",
+        "feedback",
+        "routes-view",
+        "stats-view",
+        "help-view"
+      ],
+      "aspectRatio": "1:1",
+      "composition": "Not a visual; typeface file.",
+      "source": {
+        "kind": "external",
+        "reference": "https://github.com/google/fonts/tree/main/ofl/geistmono",
+        "license": "SIL Open Font License 1.1",
+        "contentType": "application/octet-stream"
+      },
+      "destination": "public/fonts/GeistMono-wght.ttf"
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "version": 1,
+  "foundation": {
+    "strategy": "extend",
+    "existingAssets": [
+      "public/brand/pelagora-wave-mark.svg",
+      "public/fonts/Geist-wght.ttf",
+      "public/fonts/GeistMono-wght.ttf",
+      "public/fonts/OFL-Geist.txt",
+      "public/fonts/OFL-GeistMono.txt",
+      "src/style.css",
+      "src/ui/app-kit.css",
+      "src/ui/charts.js"
+    ],
+    "assetActions": [
+      {
+        "asset": "public/brand/pelagora-wave-mark.svg",
+        "action": "protect",
+        "reason": "The product's own sea-cyan wave mark; it goes at the top of the HUD next to the spaced PELAGORA wordmark."
+      },
+      {
+        "asset": "public/fonts/Geist-wght.ttf",
+        "action": "preserve",
+        "reason": "This is the sheet's interface face, already in the project as a variable TTF with its OFL license."
+      },
+      {
+        "asset": "public/fonts/GeistMono-wght.ttf",
+        "action": "preserve",
+        "reason": "The second face for live figures and hotkeys, already in the project with its license."
+      },
+      {
+        "asset": "src/style.css",
+        "action": "evolve",
+        "reason": "Its CSS building glyph set (tinted by each building's accent) stays. Panels, controls and layout are rebuilt to these tokens."
+      },
+      {
+        "asset": "src/ui/app-kit.css",
+        "action": "evolve",
+        "reason": "The tasteskill start set, re-tokened to this palette; it keeps its license line."
+      },
+      {
+        "asset": "src/ui/charts.js",
+        "action": "preserve",
+        "reason": "Draws the City stats line charts from recorded session data; it keeps its license line."
+      }
+    ],
+    "lockedDecisions": [
+      "Dark sea ground and navy panels from the user's PELAGORA mockup and the existing CSS replace the sheet's light achromatic ground; the sheet's sizes, radii, row and control heights and colour budget still apply",
+      "Sea cyan #5FF6FF is the brand hue and the one data hue",
+      "Population tier colours are fixed: Settlers #E6ECEF, Operators #5FD3D8, Specialists #B48CFF, Visionaries #62FFB0, Reefborn #FFB27A, Ventkeepers #FF6B3A",
+      "Wave mark plus the spaced uppercase PELAGORA wordmark identify the product",
+      "Geist for the interface and Geist Mono for figures and hotkeys, already in public/fonts",
+      "Layout from the user's mockup: top resource strip, Goals at the left, Inspector at the right, tabbed card build bar at the bottom, FPS readout, new-workers pill",
+      "No emoji; SVG or CSS icons only",
+      "Anno screenshots are layout references only; no copied art"
+    ],
+    "assumptions": [
+      "Panels sit over a live 3D scene, so they keep 92% opacity and a 12px backdrop blur for legibility; the user's mockup shows this, and it breaks the sheet's no-glass rule",
+      "Building accents and good colours are data identity (like people tints), not chrome, so they sit outside the hue budget at small sizes: icons, dots and storage bars",
+      "A single restrained glow is allowed on the selected build card and the active speed button as the only selection emphasis over the moving scene; these are the only glows",
+      "Every figure uses Geist Mono, following the sheet's third face option, because numbers update constantly in a game HUD"
+    ]
+  },
+  "creativeDirection": {
+    "summary": "Face: a tidal-navy ledger. The chrome is achromatic navy, ink and grey like a ship's log, every figure is set in Geist Mono columns, and the single sea-cyan hue is kept for the one thing only this game measures: Ocean Health.",
+    "traits": [
+      {
+        "quality": "Legible over moving water",
+        "boundary": "not glassy or translucent to the point of losing text contrast"
+      },
+      {
+        "quality": "Ledger-calm chrome",
+        "boundary": "not a sci-fi console with glowing frames, scanlines or ornament"
+      },
+      {
+        "quality": "Data-first colour",
+        "boundary": "not a rainbow of tinted panels and coloured buttons"
+      },
+      {
+        "quality": "Game-native vocabulary",
+        "boundary": "not generic dashboard nouns"
+      }
+    ],
+    "productiveTension": "A game wants spectacle while a ledger wants restraint. The 3D sea provides the spectacle, and the HUD stays a quiet log that lets one cyan tideline carry all the drama.",
+    "signatureDevice": {
+      "description": "The Tideline: a 4px Ocean Health water-level gauge running the full width along the bottom edge of the resource strip. It fills in sea cyan to the current health of the viewed region, turns amber when strained and red when polluted, and has a 1px ink tick at the level one minute of play ago. Its 4px bar form is reused for storage, needs, production cycle and goal progress.",
+      "status": "candidate",
+      "invariants": [
+        "Exactly 4px tall, flush with the bottom edge of the resource strip, full width",
+        "Fill width equals Ocean Health 0-100 for the region currently viewed",
+        "Cyan when healthy, #FFB04A when strained, #FF7A7A when polluted, nothing else",
+        "One 1px tick marks the past reading; no labels sit on the bar",
+        "The same 4px track (#163441) and 2px radius are used for every other gauge in the HUD"
+      ]
+    },
+    "restraint": "Cyan appears only on Ocean Health, the active view marker, the selected card, focus rings and the primary action, well under 1% of the screen. Everything else is navy, ink and grey. Status hues appear only as small pills or short numbers where something changed.",
+    "avoid": [
+      "Tinted panels or coloured panel headers",
+      "Icons in coloured circles",
+      "Sparklines on resource figures",
+      "Bold on anything but Credits",
+      "Ornamental frames, corner brackets, scanlines",
+      "Uppercase tracked labels",
+      "Gradients",
+      "Glows beyond the selected card and active speed",
+      "Emoji"
+    ]
+  },
+  "colorPalette": [
+    {
+      "name": "ground",
+      "value": "#06141C",
+      "usage": "Deepest tidal navy behind floating panels and solid overlays; replaces the sheet's #f8f8f8 to sit with the sea scene, per the user's mockup."
+    },
+    {
+      "name": "surface",
+      "value": "#0B1F2A",
+      "usage": "Panel fill at 92% opacity with a 12px blur over the 3D scene; tooltips and popovers use it solid."
+    },
+    {
+      "name": "raised",
+      "value": "#13303D",
+      "usage": "Hover fill, the pressed segment face, inner wells, KPI strip and neutral pill background."
+    },
+    {
+      "name": "border",
+      "value": "#1E3D4B",
+      "usage": "1px panel and card edges; the only edge on resting surfaces."
+    },
+    {
+      "name": "rule",
+      "value": "#163441",
+      "usage": "Row rules inside panels, dividers in the resource strip, and the empty track of every gauge."
+    },
+    {
+      "name": "control",
+      "value": "#2C5566",
+      "usage": "Outlined buttons, select borders, goal marks and empty-state dashes; one step stronger than the border."
+    },
+    {
+      "name": "text",
+      "value": "#E8F6F8",
+      "usage": "Primary ink for names, figures and the wordmark, about 15:1 on surface."
+    },
+    {
+      "name": "muted",
+      "value": "#8FB3BD",
+      "usage": "Labels, captions, axis ticks, zero balances and inactive tabs, about 7.5:1 on surface."
+    },
+    {
+      "name": "accent",
+      "value": "#5FF6FF",
+      "usage": "Sea cyan, the one brand and data hue: the healthy Tideline, the active rail marker, the selected card outline, focus rings and the current goal dot."
+    },
+    {
+      "name": "positive",
+      "value": "#7DFFC8",
+      "usage": "Rising Ocean Health, needs met and positive net income as short text."
+    },
+    {
+      "name": "negative",
+      "value": "#FF7A7A",
+      "usage": "Negative credits, a polluted Tideline and the left edge of bad toasts."
+    },
+    {
+      "name": "warning",
+      "value": "#FFB04A",
+      "usage": "A strained Tideline, partial needs and the credits diamond."
+    },
+    {
+      "name": "chart-1",
+      "value": "#5FF6FF",
+      "usage": "The main series in City stats (credits), in the data hue."
+    },
+    {
+      "name": "chart-2",
+      "value": "#8FB3BD",
+      "usage": "Comparison or secondary series in grey."
+    },
+    {
+      "name": "chart-3",
+      "value": "#E8F6F8",
+      "usage": "Residents series in ink."
+    },
+    {
+      "name": "pill-positive-bg",
+      "value": "#123A30",
+      "usage": "Positive pill fill: a net income gain, Bloom, new residents."
+    },
+    {
+      "name": "pill-positive-ink",
+      "value": "#7DFFC8",
+      "usage": "Text on the positive pill, over 9:1."
+    },
+    {
+      "name": "pill-negative-bg",
+      "value": "#3A1A20",
+      "usage": "Negative pill fill: a net loss, No Pier, storm damage."
+    },
+    {
+      "name": "pill-negative-ink",
+      "value": "#FF9A9A",
+      "usage": "Text on the negative pill, over 7:1."
+    },
+    {
+      "name": "pill-warning-bg",
+      "value": "#3A2A12",
+      "usage": "Warning pill fill: storm approaching, short supply."
+    },
+    {
+      "name": "pill-warning-ink",
+      "value": "#FFC57A",
+      "usage": "Text on the warning pill, over 8:1."
+    },
+    {
+      "name": "pill-neutral-bg",
+      "value": "#13303D",
+      "usage": "Neutral pill fill for counts and hotkey context."
+    },
+    {
+      "name": "pill-neutral-ink",
+      "value": "#B9D3DA",
+      "usage": "Text on the neutral pill, over 8:1."
+    }
+  ],
+  "typefaces": [
+    {
+      "family": "Geist",
+      "source": "Google Fonts",
+      "roles": [
+        "interface",
+        "labels",
+        "headings",
+        "body"
+      ],
+      "weights": [
+        400,
+        500,
+        700
+      ]
+    },
+    {
+      "family": "Geist Mono",
+      "source": "Google Fonts",
+      "roles": [
+        "figures",
+        "hotkeys",
+        "timers",
+        "fps readout"
+      ],
+      "weights": [
+        400,
+        500
+      ]
+    }
+  ],
+  "interfaceDirection": "The shell adapts the sheet's open plane for a game overlay: panels float at the screen edges over the scene with a 16px inset, and the centre stays clear. Top row: brand badge with the wave mark, h1 PELAGORA and the map name; the resource strip (Credits, residents by tier, Ocean Health with the Tideline); the season and speed cluster. A 52px vertical icon rail on the left (City, Trade routes, City stats, Settings, Controls) with 16-18px 1.5px outline icons in grey; the active item is a raised navy pill with cyan icon and a 2px cyan edge marker, with hash routes #/city, #/routes, #/stats, #/settings and #/help. Goals and the drawers open in the column beside the rail, the Inspector sits at the right and the island panel at the bottom left. Build bar at the bottom with underline era tabs (2px cyan rule on the active tab) and 96x104 cards. Density is moderate: rows 32-36px, control height 36px (44px hit box around a 32-36px face), one 12px gap and 16px panel padding. Labels are 12px sentence-case muted grey and never tracked capitals. Status pills are 22px at 12/500 using the positive, negative, warning and neutral pairs. Control states: rest is transparent with a muted label; hover is a raised fill and ink; pressed or selected is a raised face with a 1px control inset and ink; focus is a 2px cyan outline offset 2px; disabled is 45% opacity. Live figures are Geist Mono with tabular numbers.",
+  "designTokens": {
+    "typeScale": {
+      "display": "24px",
+      "h1": "24px",
+      "h2": "16px",
+      "h3": "30px",
+      "body": "14px",
+      "small": "12px",
+      "label": "12px"
+    },
+    "radius": {
+      "scale": [
+        "6px",
+        "8px"
+      ],
+      "pill": "999px"
+    },
+    "spacing": {
+      "section": "24px",
+      "gutter": "12px",
+      "stack": "12px"
+    },
+    "buttons": {
+      "primary": "Inverted fill for the HUD's one main action per panel (Upgrade, Buy freighter): #E8F6F8 fill with #06141C 500 label, 36px tall face inside a 44px box, 6px radius, no border, no shadow.",
+      "secondary": "#0B1F2A surface fill with a 1px #2C5566 control border, #E8F6F8 500 label, 36px face, 6px radius; hover fills #13303D."
+    },
+    "surfaces": "Navy ground #06141C. Panels are #0B1F2A at 92% with a 12px backdrop blur and a 1px #1E3D4B border, 8px radius. Inner rules are #163441. Nothing casts a shadow at rest. Only floating tooltips and popovers are solid surface, still without shadow, and glow is reserved for the selected build card and the active speed step."
+  },
+  "imageDirection": {
+    "summary": "The HUD shows no photography or illustration. Its only imagery is the product's own objects: the wave mark, the CSS building glyphs tinted by each building's accent, good colour swatches and tier dots.",
+    "subjects": [
+      "PELAGORA wave mark",
+      "CSS building category glyphs (core, housing, production, power, service, eco, walkway, demolish)",
+      "Good colour swatches in storage and route chips",
+      "Population tier dots"
+    ],
+    "treatment": "Flat shapes at 8-26px on navy, tinted only by their own data colour, with no containers or tinted circles behind them.",
+    "avoid": [
+      "Stock photography",
+      "Decorative illustration",
+      "Anno art or iconography",
+      "Emoji",
+      "Icons inside coloured circles"
+    ]
+  },
+  "motionDirection": {
+    "summary": "Motion is feedback only, sharing one timing pair of 180ms cubic-bezier(.2,.8,.2,1); hover and press take 120ms and gauge fills 250ms. Nothing performs an entrance, and prefers-reduced-motion shows final states immediately.",
+    "principles": [
+      "Show a drawer opening; triggered by a rail item, T, H or Esc; the drawer replaces Goals in the left column; 180ms opacity and 4px slide; strong ease-out, interruptible",
+      "Confirm the selected era; triggered by an era tab click or Tab; the 2px cyan underline moves under the new tab while cards swap without replay; 180ms; strong ease-out",
+      "Acknowledge a hover or press; triggered by pointer or keyboard on cards, segments, rail items and buttons; fill and colour change, cards lift 2px on hover; 120ms; ease-out",
+      "Show a level changing; triggered by Ocean Health, storage, needs or production updates; the gauge fill width moves toward its new value; 250ms; ease-out, never replayed on refresh",
+      "Report an event; triggered by a toast or the new-residents notice; it fades in with a 6px drop and fades out after its timeout; 180ms; ease-out",
+      "Expand or collapse goals and the Ocean details; triggered by the toggle or Esc; the chevron rotates and the content appears; 180ms; ease-out"
+    ],
+    "avoid": [
+      "Entrance animations on load",
+      "Count-up numbers",
+      "Pulsing storm warnings or any looping motion",
+      "Parallax or scroll reveals",
+      "Animating chart redraws on every sample"
+    ]
+  },
+  "voice": {
+    "summary": "Short words of the trade, the way a harbourmaster's log would put them. Labels name the game's things: Credits, Residents, Ocean Health, Logistics Hub, Pier, freighter, Workers available / needed, Storm heading to Ember Reach 1:42. Empty states say what to do next: 'No freighters yet. Buy one, then give it a route.', 'No goods stored yet. Production buildings fill this list.', 'Build a Pier to add stops.' Statuses are plain: 'Missing Kelp', 'Production paused', 'Bloom', 'No Pier'.",
+    "avoid": [
+      "Generic nouns such as Items, Records, Status, Data",
+      "Exclamation-heavy hype",
+      "Welcome back greetings",
+      "Tracked uppercase labels",
+      "Lorem ipsum",
+      "Invented figures"
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+@import '../ui/app-kit.css';
+@import '@fontsource-variable/crimson-pro/wght.css';
+@import '@fontsource-variable/source-sans-3/wght.css';
+
+body { margin: 0; background: #12110f; color: var(--text); font: 15px/1.45 var(--font-sans, 'Source Sans 3 Variable', system-ui, sans-serif); }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 28px 32px 16px; border-bottom: 1px solid var(--line); }
+.brand h1 { margin: 0; font: 600 30px/1.1 var(--font-serif, 'Crimson Pro Variable', serif); }
+.brand p { margin: 6px 0 0; color: var(--muted); max-width: 60ch; }
+.tabs { display: flex; gap: 4px; padding: 4px; background: var(--raised); border-radius: 10px; }
+.tabs button { padding: 8px 16px; border-radius: 7px; color: var(--muted); font-weight: 600; }
+.tabs button b { margin-left: 6px; font-weight: 500; color: var(--faint); font-variant-numeric: tabular-nums; }
+.tabs button.on { background: var(--active); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
+
+.bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 32px; background: rgba(18, 17, 15, 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.filters, .bulk { display: flex; gap: 6px; align-items: center; }
+.filters button, .bulk button { padding: 6px 12px; border-radius: 999px; color: var(--muted); border: 1px solid var(--line); font-size: 14px; }
+.filters button.on { color: var(--text); border-color: var(--gold); background: rgba(216, 180, 106, 0.1); }
+.bulk button:hover, .filters button:hover { color: var(--text); border-color: var(--line-strong); }
+#save-state { color: var(--faint); font-size: 13px; margin-right: 6px; }
+
+main { padding: 8px 32px 80px; }
+h2 { margin: 28px 0 12px; font: 600 22px/1 var(--font-serif, serif); }
+h2 span { font: 500 14px/1 var(--font-sans, sans-serif); color: var(--faint); margin-left: 6px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 16px; }
+.empty { color: var(--muted); padding: 40px 0; }
+
+.card { background: #1c1b18; border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; transition: border-color .15s; }
+.card.yes, .icard.yes { border-color: rgba(120, 200, 140, 0.55); }
+.card.no, .icard.no { border-color: rgba(220, 120, 110, 0.45); }
+.card header { display: flex; gap: 10px; align-items: center; }
+.card .ico { width: 36px; height: 36px; }
+.card h3, .icard h3 { margin: 0; font-size: 16px; font-weight: 650; }
+.card header p { margin: 1px 0 0; font-size: 13px; color: var(--faint); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pair figure { margin: 0; position: relative; }
+.pair img { width: 100%; aspect-ratio: 360 / 260; display: block; border-radius: 8px; background: #2a3a40; object-fit: cover; }
+figcaption { position: absolute; left: 8px; top: 8px; padding: 2px 8px; border-radius: 999px; background: rgba(0, 0, 0, 0.55); font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+.new figcaption { background: rgba(216, 180, 106, 0.92); color: #1b160c; }
+.note { margin: 0; color: var(--muted); font-size: 14px; min-height: 2.9em; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.inspect { color: var(--sea); font-size: 14px; padding: 6px 2px; }
+.inspect:hover { text-decoration: underline; }
+
+.verdict { display: flex; gap: 6px; }
+.verdict button { padding: 7px 14px; border-radius: 8px; border: 1px solid var(--line-strong); font-size: 14px; font-weight: 600; color: var(--muted); }
+.verdict .yes:hover, .verdict .yes.on { background: #2f6b45; border-color: #4fa06c; color: #fff; }
+.verdict .no:hover, .verdict .no.on { background: #6b2f2a; border-color: #b0574c; color: #fff; }
+
+.icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 20px; }
+.icard { background: #1c1b18; border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.ipair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ipair figure { margin: 0; position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 10px; padding: 34px 6px 12px; border-radius: 8px; background: radial-gradient(circle at 50% 30%, #2a2823, #191815); }
+.icard .verdict { justify-content: stretch; }
+.icard .verdict button { flex: 1; }
+
+.inspector { width: min(1200px, 94vw); height: min(780px, 90vh); padding: 0; border: 1px solid var(--line-strong); border-radius: 14px; background: #1c1b18; color: var(--text); display: none; flex-direction: column; }
+.inspector[open] { display: flex; }
+.inspector::backdrop { background: rgba(0, 0, 0, 0.6); }
+.ihead { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.ihead h3 { margin: 0; font: 600 22px/1 var(--font-serif, serif); flex: 1; }
+.stages { display: flex; gap: 4px; }
+.stages button { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.stages button.on { border-color: var(--gold); color: var(--text); }
+.close { font-size: 18px; padding: 4px 8px; color: var(--muted); }
+.iview { flex: 1; position: relative; min-height: 0; }
+.iview canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.lab { position: absolute; top: 12px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(0, 0, 0, 0.55); }
+.lab.l { left: 25%; transform: translateX(-50%); }
+.lab.r { left: 75%; transform: translateX(-50%); background: rgba(216, 180, 106, 0.92); color: #1b160c; }
+.ifoot { display: flex; justify-content: flex-end; padding: 12px 16px; border-top: 1px solid var(--line); }
+.stages .sep { width: 1px; background: var(--line-strong); margin: 0 6px; }
+
+.icon-grid { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+.ipair.three { grid-template-columns: 1fr 1fr 1fr; }
+.ipair.three figure { flex-direction: column; align-items: center; gap: 6px; padding: 30px 4px 10px; }
+.ipair.three figcaption { left: 50%; transform: translateX(-50%); }
+.ipair figure.picked { box-shadow: inset 0 0 0 2px #4fa06c; }
+.verdict.three button { padding: 7px 8px; }

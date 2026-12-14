@@ -1,0 +1,53 @@
+/* First-game tour: a gold ring on what matters, one short card beside it. */
+.tut { position: fixed; inset: 0; z-index: 40; pointer-events: none; transition: background 400ms var(--ease-out); }
+.tut.dim:has(.tut-spot.off) { background: rgba(6, 6, 5, 0.55); }
+
+.tut-spot {
+  position: fixed; left: 0; top: 0; border: 2px solid var(--gold-hi);
+  box-shadow: 0 0 0 0 rgba(6, 6, 5, 0), 0 0 24px rgba(242, 213, 146, 0.55), inset 0 0 18px rgba(242, 213, 146, 0.25);
+  transition: left 380ms var(--ease-out), top 380ms var(--ease-out), width 380ms var(--ease-out), height 380ms var(--ease-out), box-shadow 400ms var(--ease-out), opacity 300ms;
+}
+.tut.dim .tut-spot { box-shadow: 0 0 0 200vmax rgba(6, 6, 5, 0.55), 0 0 24px rgba(242, 213, 146, 0.55), inset 0 0 18px rgba(242, 213, 146, 0.25); }
+.tut-spot::after { content: ''; position: absolute; inset: -2px; border: 2px solid var(--gold-hi); border-radius: inherit; animation: tut-ping 1.6s var(--ease-out) infinite; }
+.tut-spot.off { opacity: 0; }
+@keyframes tut-ping { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(1.35); } }
+
+.tut-card {
+  position: fixed; left: 0; top: 0; width: max-content; min-width: 260px; max-width: min(380px, 90vw);
+  padding: 18px 22px 18px; border-radius: 10px; pointer-events: auto; text-align: center;
+  background: rgba(24, 23, 21, 0.94); border: 1px solid var(--line-strong);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 244, 222, 0.08);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  transition: transform 380ms var(--ease-out);
+}
+.tut-card.in { animation: tut-in 420ms var(--ease-out); }
+@keyframes tut-in { from { opacity: 0; } to { opacity: 1; } }
+.tut-card.done { border-color: rgba(154, 212, 122, 0.6); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5), 0 0 0 4px rgba(154, 212, 122, 0.18); }
+.tut-card.done .tut-title::before { content: '✓ '; color: var(--positive); }
+.tut-card.bye { animation: tut-bye 1.8s var(--ease-out) forwards; }
+@keyframes tut-bye { 0% { opacity: 0; } 15%, 70% { opacity: 1; } 100% { opacity: 0; } }
+
+.tut-dots { display: flex; justify-content: center; gap: 5px; margin-bottom: 10px; }
+.tut-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 244, 222, 0.18); }
+.tut-dots i.on { background: var(--gold); }
+.tut-title { font-family: var(--font-serif); font-size: 26px; font-weight: 600; line-height: 1.15; color: var(--text); }
+.tut-text { margin-top: 6px; color: #D9D0BD; font-size: 16px; line-height: 1.45; }
+.tut-text kbd { display: inline-block; min-width: 20px; padding: 0 5px; border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 4px; font: 600 12px/18px var(--font); color: var(--text); background: var(--raised); }
+.tut-how { display: inline-flex; align-items: center; gap: 8px; margin: 4px 10px 0; }
+.tut-how svg { color: var(--gold-hi); }
+.tut-prog { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+.tut-prog i { width: 26px; height: 6px; border-radius: 3px; background: rgba(255, 244, 222, 0.14); transition: background 300ms; }
+.tut-prog i.on { background: var(--positive); box-shadow: 0 0 8px rgba(154, 212, 122, 0.5); }
+.tut-btns { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
+.tut-btn {
+  min-width: 120px; height: 42px; padding: 0 20px; border-radius: var(--radius-control); border: 1px solid rgba(255, 236, 190, 0.35);
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, #B8924A); color: var(--primary-ink);
+  font-size: 16px; font-weight: 700; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 18px rgba(216, 180, 106, 0.25);
+  transition: filter var(--t-ui), transform var(--t-press);
+}
+.tut-btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+.tut-btn.ghost { background: transparent; color: var(--muted); border-color: var(--line-strong); box-shadow: none; }
+.tut-btn.ghost:hover { color: var(--text); }
+.tut-x { position: absolute; top: 8px; right: 10px; padding: 2px 4px; border: 0; background: none; color: var(--faint); font-size: 12px; }
+.tut-x:hover { color: var(--text); }
+@media (prefers-reduced-motion: reduce) { .tut *, .tut { animation: none !important; transition: none !important; } }

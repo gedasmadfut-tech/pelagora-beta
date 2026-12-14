@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "verdict": "repair",
+  "summary": "The phone navigation finding is fixed. At 390px the rail is gone and a menu button sits in the brand badge, so the content uses the full width with 16px margins. At 1440x900 nothing has changed: the ledger, the Tideline in cyan, Goals, the island panel and the build bar share the 16px inset and one bottom line. Three phone issues remain. Goals still opens by default and covers the middle of the world. The island panel now hides the island's name and leaves an empty band under its toggle. The era tab row is still cut mid-word ('Ope') at the build bar edge. None of the figures can be totalled because this is a fresh game: Credits 20,000, 0/min, Residents 0 and Goals 0/37.",
+  "findings": [
+    {
+      "id": "phone_goals_open_by_default",
+      "severity": "major",
+      "area": "390x844 goals",
+      "evidenceType": "visual_inspection",
+      "confidence": "medium",
+      "evidence": "At 390px Goals is expanded with three goal rows (y 196-402). Together with the top three rows it covers the upper half of the screen, so only about 140px of world shows between Goals and the island panel. page.json says Goals is collapsed by default on compact screens. A 'pelagora.goals.collapsed' value of '0' saved in an earlier session may be overriding the phone default; the screenshot cannot show which.",
+      "repair": "Under 900px, always start Goals collapsed whatever the saved desktop choice is. Either keep a separate key such as 'pelagora.goals.collapsed.compact' for the phone, or ignore the saved value when matchMedia('(max-width: 900px)') matches at startup."
+    },
+    {
+      "id": "phone_island_header_hidden_blank_band",
+      "severity": "minor",
+      "area": "390x844 island panel",
+      "evidenceType": "visual_inspection",
+      "confidence": "high",
+      "evidence": "When collapsed, the island panel shows only the region switch and 'Storage and workers'. The island name (Halcyon Bank) and its storage line are hidden with the body, which the previous repair said should stay visible. An empty band of about 18px sits under the toggle (y 628-646), left by the panel's padding or minimum height.",
+      "repair": "Move the island name and sublines out of the collapsible body into an always-visible header, so the toggle hides only the storage and workers rows. Under 900px, remove the panel's min-height and bottom padding so the panel ends at the toggle."
+    },
+    {
+      "id": "phone_era_tab_clipped",
+      "severity": "minor",
+      "area": "390x844 build bar",
+      "evidenceType": "visual_inspection",
+      "confidence": "high",
+      "evidence": "The era tab row still ends in a word cut in half ('Ope', with the lock icon) at the build bar's right edge. The third card is also cut at x 355, and nothing shows that the row scrolls.",
+      "repair": "Under 900px, put the era tabs on their own full-width row above the cards, below the Tools header, so the tabs start at the left edge and 'Settlers Operators Specialists' fit. Give the card track scroll-snap with padding-inline-end equal to the gap, so a partly shown card reads as more to scroll rather than a clipped label."
+    }
+  ]
+}
